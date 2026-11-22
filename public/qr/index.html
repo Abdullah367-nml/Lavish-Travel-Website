@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lavish Travels & Tours — Official QR Code & Vehicle Decals</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: #12141c;
+      --gold: #d4af37;
+      --gold-light: #f5d06b;
+      --text: #ffffff;
+      --text-muted: #9fa3b0;
+      --border: rgba(212, 175, 55, 0.3);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    h1 span {
+      color: var(--gold-light);
+    }
+    p.subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 24px auto;
+    }
+    .quick-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #f5d06b);
+      color: #000;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+      transform: translateY(-2px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 24px;
+      display: flex;
+      flex-col: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transition: border-color 0.3s ease;
+    }
+    .card:hover {
+      border-color: var(--gold);
+    }
+    .preview-box {
+      background: #050608;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .preview-box img {
+      max-width: 100%;
+      height: auto;
+      max-height: 480px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: inline-block;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      min-height: 42px;
+    }
+    .specs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #d1d5db;
+    }
+    .action-group {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+    .instructions-card {
+      background: linear-gradient(180deg, #12141c 0%, #0d0e14 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 40px;
+    }
+    .instructions-card h2 {
+      color: var(--gold-light);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .step {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 3px solid var(--gold);
+    }
+    .step-num {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .step-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 768px) {
+      body { padding: 20px 12px; }
+      h1 { font-size: 28px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Official Tourism Fleet Assets</div>
+      <h1>Lavish Travels & Tours <span>Vehicle Decals & QR Codes</span></h1>
+      <p class="subtitle">High-resolution, 300 DPI print-ready QR codes and decals designed for car windows, passenger doors, and headrest cards. Functional and linked directly to <strong>www.lavishtravelsa.co.za</strong>.</p>
+      
+      <div class="quick-links">
+        <a href="lavish-qr-car-decals-printable.pdf" download class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Print-Ready PDF (A4 Sheet)
+        </a>
+        <a href="lavish-qr-code.svg" download class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Download Vector SVG
+        </a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Card 1: Luxury Obsidian Decal -->
+      <div class="card">
+        <div class="preview-box">
+          <img src="lavish-qr-car-decal-luxury-black.png" alt="Luxury Obsidian Black Vehicle Decal">
+        </div>
+        <h3 class="card-title">1. Luxury Obsidian Black Decal</h3>
+        <p class="card-desc">Deep black background with gold borders and high-contrast white QR container. Ideal for white or silver car doors, interior consoles, and desk stands.</p>
+        <div class="specs">
+          <span class="tag">2400 × 3200 px</span>
+          <span class="tag">300 DPI High-Res</span>
+          <span class="tag">Car Doors / Interior</span>
+        </div>
+        <div class="action-group">
+          <a href="lavish-qr-car-decal-luxury-black.png" download class="btn btn-gold" style="width: 100%; justify-content: center;">
+            Download PNG (300 DPI)
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Crisp White Decal -->
+      <div class="card">
+        <div class="preview-box" style="background: #181920;">
+          <img src="lavish-qr-car-decal-crisp-white.png" alt="Crisp White Vehicle Decal">
+        </div>
+        <h3 class="card-title">2. Crisp White Edition Decal</h3>
+        <p class="card-desc">Solid white background with gold and charcoal branding. Specially optimized for <strong>tinted car glass, dark vehicle paint, and vinyl sticker sheets</strong>.</p>
+        <div class="specs">
+          <span class="tag">2400 × 3200 px</span>
+          <span class="tag">300 DPI High-Res</span>
+          <span class="tag">Tinted Glass / Dark Paint</span>
+        </div>
+        <div class="action-group">
+          <a href="lavish-qr-car-decal-crisp-white.png" download class="btn btn-gold" style="width: 100%; justify-content: center;">
+            Download PNG (300 DPI)
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Standalone Branded QR -->
+      <div class="card">
+        <div class="preview-box" style="background: #181920;">
+          <img src="lavish-qr-code-branded.png" alt="Standalone Branded QR Code" style="max-height: 380px;">
+        </div>
+        <h3 class="card-title">3. Standalone Branded QR Code</h3>
+        <p class="card-desc">Square high-resolution QR code with the official circular emblem and subtle gold frame. Great for flyers, brochures, business cards, and social media.</p>
+        <div class="specs">
+          <span class="tag">3000 × 3000 px</span>
+          <span class="tag">300 DPI Ultra-Res</span>
+          <span class="tag">Flyers / Business Cards</span>
+        </div>
+        <div class="action-group">
+          <a href="lavish-qr-code-branded.png" download class="btn btn-gold" style="width: 100%; justify-content: center;">
+            Download PNG (300 DPI)
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vehicle Placement & Printing Instructions -->
+    <div class="instructions-card">
+      <h2>Vehicle Placement & Printing Instructions</h2>
+      <p style="color: var(--text-muted); font-size: 14px;">Follow these best practices to ensure fast scanning by passengers and tourists:</p>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">Step 1 • Printing</div>
+          <div class="step-title">Sticker or Vinyl Material</div>
+          <div class="step-text">Print on weatherproof outdoor vinyl sticker paper (or removable static cling for window glass). The 300 DPI resolution ensures pin-sharp lines.</div>
+        </div>
+        
+        <div class="step">
+          <div class="step-num">Step 2 • Placement</div>
+          <div class="step-title">Optimal Vehicle Locations</div>
+          <div class="step-text">
+            • <strong>Rear Passenger Glass:</strong> Crisp White Edition is most visible through dark tint.<br>
+            • <strong>Front Passenger Door:</strong> Place near the exterior door handle.<br>
+            • <strong>Interior Headrests:</strong> Perfect for passengers during airport transfers.
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">Step 3 • Scanning</div>
+          <div class="step-title">Instant Camera Detection</div>
+          <div class="step-text">The QR code is encoded with Error Correction Level H (High 30%). Any standard iPhone camera, Samsung camera, or Google Lens detects it in under 0.5s.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
