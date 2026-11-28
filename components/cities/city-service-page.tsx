@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Phone, PlaneLanding, MapPin } from "lucide-react";
+import { ArrowRight, Phone, PlaneLanding, MapPin, MessageCircle } from "lucide-react";
 import type { City } from "@/lib/data";
 import type { TourPackage, TransferRoute, Vehicle } from "@/lib/types";
 import { formatMinutes } from "@/lib/format";
@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { VehicleCard } from "@/components/shared/vehicle-card";
 import { TourCard } from "@/components/shared/tour-card";
+import { FaqList } from "@/components/shared/faq-list";
+import { getWhatsAppBookingUrl } from "@/lib/whatsapp";
 
 /**
  * Shared layout for the city landing pages.
@@ -37,6 +39,7 @@ export function CityServicePage({
   const serviceLabel = isChauffeur ? "Chauffeur Hire" : "Car Hire";
   const intro = isChauffeur ? city.chauffeurIntro : city.carHireIntro;
   const body = isChauffeur ? city.chauffeurBody : city.carHireBody;
+  const faqs = (isChauffeur ? city.chauffeurFaqs : city.carHireFaqs) ?? [];
 
   const crumbs = [
     { label: "Home", href: "/" },
@@ -51,27 +54,42 @@ export function CityServicePage({
       <div className="mt-8 max-w-3xl">
         <p className="flex items-center gap-2 text-caption font-medium tracking-[0.28em] text-accent">
           <MapPin aria-hidden className="size-3.5" />
-          {city.province.toUpperCase()}
+          {city.province.toUpperCase()} &middot; SOUTH AFRICA
         </p>
         <h1 className="text-lit mt-4 font-display text-display-sm uppercase text-foreground sm:text-display-md">
-          {isChauffeur ? "Chauffeur hire" : "Self-drive car hire"} in {city.name}
+          {isChauffeur ? "Private Chauffeur Service" : "Luxury Self-Drive Car Hire"} in {city.name}
         </h1>
         <p className="mt-5 text-body-lg leading-relaxed text-foreground/85">
           {intro}
         </p>
       </div>
 
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button asChild size="lg">
           <Link href={`/enquire?service=${service}`}>
             Get a {city.name} quote
             <ArrowRight aria-hidden />
           </Link>
         </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 hover:text-[#25D366]"
+        >
+          <a
+            href={getWhatsAppBookingUrl(`${serviceLabel} in ${city.name}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle aria-hidden className="size-4 text-[#25D366]" />
+            WhatsApp {city.name} Desk
+          </a>
+        </Button>
         <Button asChild variant="outline" size="lg">
           <a href="tel:+27624015042">
             <Phone aria-hidden />
-            Speak to a consultant
+            Call +27 62 401 5042
           </a>
         </Button>
       </div>
@@ -116,7 +134,7 @@ export function CityServicePage({
                 id="city-tours"
                 className="font-display text-display-sm uppercase text-foreground"
               >
-                Worth doing from {city.name}
+                Private tours departing from {city.name}
               </h2>
               <ul className="mt-8 grid gap-6 sm:grid-cols-2">
                 {tours.slice(0, 4).map((tour) => (
@@ -125,6 +143,20 @@ export function CityServicePage({
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {faqs.length > 0 && (
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="city-faqs">
+              <h2
+                id="city-faqs"
+                className="font-display text-display-sm uppercase text-foreground"
+              >
+                Frequently Asked Questions — {serviceLabel} in {city.name}
+              </h2>
+              <div className="mt-6 max-w-2xl">
+                <FaqList faqs={faqs} />
+              </div>
             </section>
           )}
         </div>
@@ -197,7 +229,7 @@ export function CityServicePage({
               Other cities
             </h2>
             <ul className="mt-3 flex flex-col gap-2">
-              {["johannesburg", "cape-town", "durban", "pretoria"]
+              {["cape-town", "stellenbosch", "johannesburg", "pretoria", "durban"]
                 .filter((s) => s !== city.slug)
                 .map((slug) => (
                   <li key={slug}>

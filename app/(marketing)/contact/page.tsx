@@ -12,12 +12,15 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Button } from "@/components/ui/button";
-import { getDirectEmailUrl, getGmailComposeUrl } from "@/lib/whatsapp";
+import { getDirectEmailUrl } from "@/lib/whatsapp";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Contact Lavish Travels & Tours — 24/7 Concierge & Operations",
+  title:
+    "Contact Lavish Travels & Tours — 24/7 South Africa Travel Concierge & Airport Dispatch",
   description:
-    "Get in touch with Lavish Travels & Tours: phone, WhatsApp, and email. 24/7 dedicated dispatch for international visitors across South Africa.",
+    "Contact Lavish Travels & Tours (Pvt) Ltd in Cape Town, Johannesburg, Stellenbosch, Pretoria and Durban. 24/7 WhatsApp (+27 62 401 5042), phone and email support for tours and airport transfers.",
   alternates: { canonical: "/contact" },
 };
 
@@ -43,6 +46,8 @@ export default function ContactPage() {
 
   return (
     <div className="bg-background text-foreground">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={organizationJsonLd()} />
       {/* Scenic Header */}
       <section className="relative isolate flex min-h-[380px] items-end overflow-hidden border-b border-border sm:min-h-[460px]">
         <Image

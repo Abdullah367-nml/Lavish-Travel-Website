@@ -13,11 +13,14 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd, organizationJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "About Lavish Travels & Tours — South African Luxury Safaris & Chauffeur",
+  title:
+    "About Lavish Travels & Tours — South African Private Travel Agency & Chauffeur Service",
   description:
-    "Lavish Travels & Tours is an accredited Southern African luxury travel, private safari and chauffeur company serving international visitors with five-star hospitality.",
+    "Lavish Travels & Tours (Pvt) Ltd is a South African private travel agency and luxury chauffeur company based in Cape Town with hubs in Johannesburg, Stellenbosch, Pretoria and Durban.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,6 +32,8 @@ export default function AboutPage() {
 
   return (
     <div className="bg-background text-foreground">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={organizationJsonLd()} />
       {/* Hero Banner with Cinematic African Landscape */}
       <section className="relative isolate flex min-h-[460px] items-end overflow-hidden border-b border-border sm:min-h-[540px]">
         <Image

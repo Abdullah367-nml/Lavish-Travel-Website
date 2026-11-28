@@ -16,12 +16,15 @@ import { absoluteUrl, site } from "@/lib/site";
  */
 
 /** Global: TravelAgency (a LocalBusiness subtype) + Organization. */
-export function organizationJsonLd() {
+export function organizationJsonLd(
+  aggregate?: { ratingValue: number; reviewCount: number } | null,
+) {
   return {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
+    "@type": ["TravelAgency", "LocalBusiness", "Organization"],
     "@id": absoluteUrl("/#organization"),
     name: site.name,
+    alternateName: site.alternateNames,
     legalName: site.legalName,
     description: site.description,
     url: site.url,
@@ -31,6 +34,7 @@ export function organizationJsonLd() {
     email: site.email,
     priceRange: "$$$",
     currenciesAccepted: site.currency,
+    paymentAccepted: "Cash, Credit Card, EFT, Bank Transfer",
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -39,9 +43,119 @@ export function organizationJsonLd() {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -33.9036,
+      longitude: 18.4205,
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: site.telephone,
+        email: site.email,
+        contactType: "customer service",
+        areaServed: "ZA",
+        availableLanguage: ["English"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: site.telephone,
+        contactType: "reservations",
+        areaServed: ["ZA", "US", "GB", "DE", "AE", "AU"],
+        availableLanguage: ["English"],
+      },
+    ],
     openingHours: site.openingHours,
     areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+    knowsAbout: [
+      "Private Tours in Cape Town",
+      "South Africa Tour Packages",
+      "Big Five Safari Tours",
+      "Cape Town Airport Transfers",
+      "OR Tambo Airport Transfers",
+      "King Shaka Airport Transfers",
+      "Executive Chauffeur Service South Africa",
+      "Cape Winelands Private Wine Tours",
+      "Garden Route Guided Tours",
+      "Kruger National Park Safaris",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "South Africa Travel, Tour & Chauffeur Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Private Sightseeing Tours & Safari Packages in South Africa",
+            url: absoluteUrl("/tours"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Private Airport Transfers (Cape Town CPT, Johannesburg JNB, Durban DUR)",
+            url: absoluteUrl("/transfers"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Executive Chauffeur Service & Private Driver Hire",
+            url: absoluteUrl("/chauffeur"),
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Self-Drive Luxury Car & 4x4 Rental",
+            url: absoluteUrl("/car-hire"),
+          },
+        },
+      ],
+    },
+    ...(aggregate && aggregate.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: aggregate.ratingValue,
+            reviewCount: aggregate.reviewCount,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     ...(site.socials.length > 0 ? { sameAs: site.socials } : {}),
+  };
+}
+
+/** Dedicated Service schema for main service and local city landing pages. */
+export function serviceJsonLd({
+  name,
+  serviceType,
+  description,
+  url,
+  areaServed,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  url: string;
+  areaServed: string | string[];
+}) {
+  const areas = Array.isArray(areaServed) ? areaServed : [areaServed];
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType,
+    description,
+    url: absoluteUrl(url),
+    provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: areas.map((place) => ({ "@type": "Place", name: place })),
   };
 }
 

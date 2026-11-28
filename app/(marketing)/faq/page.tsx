@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HelpCircle, ChevronDown, ArrowRight, Phone } from "lucide-react";
+import { HelpCircle, ArrowRight, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — Lavish Travels & Tours",
+  title:
+    "South Africa Travel FAQs — Airport Transfers, Private Tours & Safaris",
   description:
-    "Everything you need to know about airport transfers, safari booking, payment methods, luggage, child seats and cancellation across South Africa.",
+    "Frequently asked questions about booking private tours in Cape Town, flight-tracked airport transfers (CPT, JNB & DUR), Big Five safaris, chauffeur hire, payment methods and cancellations across South Africa.",
   alternates: { canonical: "/faq" },
 };
 
@@ -71,8 +74,17 @@ export default function FaqPage() {
     { label: "FAQs", href: "/faq" },
   ];
 
+  const flatFaqs = FAQS.flatMap((section) =>
+    section.questions.map((item) => ({
+      question: item.q,
+      answer: item.a,
+    })),
+  );
+
   return (
     <div className="bg-background text-foreground">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={faqJsonLd(flatFaqs)} />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <Breadcrumbs items={crumbs} />
 

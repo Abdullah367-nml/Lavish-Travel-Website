@@ -31,7 +31,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 18,
     chauffeurRateZar: 4200,
     selfDriveRateZar: 1950,
-    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Durban"],
+    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Stellenbosch", "Durban"],
     isActive: true,
   },
   {
@@ -60,7 +60,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 18,
     chauffeurRateZar: 4100,
     selfDriveRateZar: 1900,
-    citiesAvailable: ["Johannesburg", "Sandton", "Cape Town"],
+    citiesAvailable: ["Johannesburg", "Sandton", "Cape Town", "Stellenbosch"],
     isActive: true,
   },
   {
@@ -89,7 +89,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 22,
     chauffeurRateZar: 5800,
     selfDriveRateZar: 2950,
-    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Durban"],
+    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Stellenbosch", "Durban"],
     isActive: true,
   },
   {
@@ -118,7 +118,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 16,
     chauffeurRateZar: 3600,
     selfDriveRateZar: 1650,
-    citiesAvailable: ["Johannesburg", "Nelspruit", "Cape Town", "Durban"],
+    citiesAvailable: ["Johannesburg", "Nelspruit", "Cape Town", "Stellenbosch", "Durban"],
     isActive: true,
   },
   {
@@ -146,7 +146,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 20,
     chauffeurRateZar: 4400,
     selfDriveRateZar: 2100,
-    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Durban"],
+    citiesAvailable: ["Johannesburg", "Sandton", "Pretoria", "Cape Town", "Stellenbosch", "Durban"],
     isActive: true,
   },
   {
@@ -204,7 +204,7 @@ export const vehicles: Vehicle[] = [
     ratePerKmZar: 32,
     chauffeurRateZar: 7900,
     selfDriveRateZar: 0,
-    citiesAvailable: ["Johannesburg", "Sandton", "Cape Town", "Durban"],
+    citiesAvailable: ["Johannesburg", "Sandton", "Cape Town", "Stellenbosch", "Durban"],
     isActive: true,
   },
 ];

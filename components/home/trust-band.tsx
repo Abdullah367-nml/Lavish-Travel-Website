@@ -1,43 +1,36 @@
-import { ShieldCheck, Clock, Award, BadgeCheck, Banknote } from "lucide-react";
+import { ShieldCheck, Clock, Users, PlaneLanding, Banknote } from "lucide-react";
 
 /**
- * The "Why Lavish" band.
+ * The "Why Lavish" trust band.
  *
- * Deliberately specific. "Professional service" and "unforgettable
- * memories" are what every competitor writes and they persuade nobody;
- * a named grading body, a stated insurance position and an actual
- * cancellation window do the work instead.
- *
- * The accreditation claims below are placeholders until the real
- * certificates are confirmed — see the note in the code. Publishing an
- * unearned TGCSA grading or SATSA membership is a compliance problem, not
- * just a marketing exaggeration.
+ * Highlights verifiable operational commitments for international tourists
+ * and local corporate clients across South Africa.
  */
 const PILLARS = [
   {
-    icon: Award,
-    title: "TGCSA graded",
-    body: "Graded by the Tourism Grading Council of South Africa. Certificate number displayed on request.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "SATSA & ASATA member",
-    body: "Bonded membership of the industry bodies, which means your deposit is protected if anything goes wrong.",
+    icon: Users,
+    title: "Exclusively Private Tours",
+    body: "Your vehicle and driver-guide are reserved solely for your party — flexible departure times and unhurried sightseeing in Cape Town and beyond.",
   },
   {
     icon: ShieldCheck,
-    title: "Fully insured",
-    body: "Comprehensive passenger liability on every vehicle, and every driver holds a valid Professional Driving Permit.",
+    title: "PDP-Certified & Insured",
+    body: "Comprehensive passenger liability cover on every vehicle, and every chauffeur holds a valid South African Professional Driving Permit.",
+  },
+  {
+    icon: PlaneLanding,
+    title: "Live Flight Tracking",
+    body: "We monitor arrivals at Cape Town (CPT), OR Tambo (JNB) and King Shaka (DUR). If your flight is delayed, your chauffeur adjusts automatically at no extra fee.",
   },
   {
     icon: Clock,
-    title: "24/7 operations",
-    body: "A staffed line, not an answering service. If a flight moves at 3am, someone reroutes your driver.",
+    title: "24/7 Operations Control",
+    body: "A staffed South African concierge line and WhatsApp dispatch — not an automated answering service. Real support before and during your trip.",
   },
   {
     icon: Banknote,
-    title: "Fixed transfer pricing",
-    body: "Airport transfer prices are published on the site. No waiting-time surcharge and no peak-hour multiplier.",
+    title: "Fixed Transparent Pricing",
+    body: "All-inclusive written quotes covering fuel, highway tolls and airport parking. No peak-hour surge multipliers or hidden waiting-time charges.",
   },
 ];
 
@@ -45,8 +38,11 @@ export function TrustBand() {
   return (
     <section className="border-y border-border bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-        <h2 className="font-display text-display-sm uppercase text-foreground">
-          Why Lavish
+        <p className="text-caption font-medium uppercase tracking-[0.28em] text-accent">
+          TRUSTED SOUTH AFRICAN TRAVEL PARTNER
+        </p>
+        <h2 className="mt-2 font-display text-display-sm uppercase text-foreground">
+          Why International Tourists Choose Lavish Travels &amp; Tours
         </h2>
 
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">

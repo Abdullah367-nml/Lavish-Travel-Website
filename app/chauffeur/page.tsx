@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { getCities, getVehicles, getReviews } from "@/lib/data";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { VehicleCard } from "@/components/shared/vehicle-card";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/shared/json-ld";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { FaqList } from "@/components/shared/faq-list";
 import { InteractiveReviewSection } from "@/components/shared/review-form";
 
 export const metadata: Metadata = {
-  title: "Luxury Chauffeur & Executive Car Hire",
+  title:
+    "Private Chauffeur Service South Africa — Cape Town, Johannesburg, Stellenbosch & Durban",
   description:
-    "Chauffeur-driven executive sedans and luxury people carriers across Johannesburg, Sandton, Cape Town, Durban and Pretoria. Hourly, daily and multi-day hire.",
+    "Hire a private chauffeur and executive Mercedes-Benz sedan, V-Class van or luxury SUV in Cape Town, Stellenbosch, Johannesburg, Sandton, Pretoria and Durban. Hourly, daily and multi-day rates.",
   alternates: { canonical: "/chauffeur" },
+  keywords: [
+    "Private chauffeur service South Africa",
+    "Chauffeur hire Cape Town",
+    "Executive chauffeur Johannesburg Sandton",
+    "Private driver Stellenbosch wine tours",
+    "Luxury chauffeur Durban",
+    "Tourist transportation in Cape Town",
+  ],
 };
 
 const FAQS = [
@@ -56,6 +65,23 @@ export default async function ChauffeurPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Private Chauffeur Service & Executive Driver Hire in South Africa",
+          serviceType: "Chauffeur Service",
+          description:
+            "Hourly, daily and multi-day executive chauffeur service with PDP-certified drivers across Cape Town, Stellenbosch, Johannesburg, Sandton, Pretoria and Durban.",
+          url: "/chauffeur",
+          areaServed: [
+            "Cape Town",
+            "Stellenbosch",
+            "Johannesburg",
+            "Sandton",
+            "Pretoria",
+            "Durban",
+          ],
+        })}
+      />
       <JsonLd data={faqJsonLd(FAQS)} />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -63,16 +89,17 @@ export default async function ChauffeurPage() {
 
         <div className="mt-8 max-w-3xl">
           <p className="text-caption font-medium tracking-[0.3em] text-accent">
-            CHAUFFEUR SERVICE
+            EXECUTIVE CHAUFFEUR SERVICE
           </p>
           <h1 className="text-lit mt-4 font-display text-display-sm uppercase text-foreground sm:text-display-md">
-            Chauffeur hire
+            Private Chauffeur Service in South Africa
           </h1>
           <p className="mt-5 text-body-md leading-relaxed text-muted-foreground">
-            Executive sedans and luxury people carriers with professional,
-            vetted drivers — by the hour, the day or the week. Corporate
-            roadshows, client hosting, weddings and events, in every major
-            South African city.
+            Executive Mercedes-Benz sedans, BMW 5 Series, luxury V-Class vans and
+            minibuses with vetted, PDP-certified drivers — by the hour, the day or
+            the week. Ideal for Cape Town sightseeing, Stellenbosch wine estate days,
+            Johannesburg &amp; Sandton corporate roadshows, diplomatic hosting,
+            weddings and VIP events across South Africa.
           </p>
         </div>
 
@@ -98,9 +125,9 @@ export default async function ChauffeurPage() {
             id="cities"
             className="font-display text-display-sm uppercase text-foreground"
           >
-            Where we operate
+            Where We Operate Across South Africa
           </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cities.map((city) => (
               <li key={city.slug}>
                 <Card interactive className="h-full">
@@ -173,12 +200,27 @@ export default async function ChauffeurPage() {
           />
         </section>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
-            <Link href="/enquire?service=chauffeur">Get a quote</Link>
+            <Link href="/enquire?service=chauffeur">Get a Chauffeur Quote</Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 hover:text-[#25D366]"
+          >
+            <a
+              href="https://wa.me/27624015042?text=Hi%20Lavish%20Travels%20%26%20Tours%2C%20I%20would%20like%20to%20enquire%20about%20private%20chauffeur%20hire."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle aria-hidden className="mr-1.5 size-4 text-[#25D366]" />
+              WhatsApp Chauffeur Desk
+            </a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="tel:+27624015042">Call us</a>
+            <a href="tel:+27624015042">Call +27 62 401 5042</a>
           </Button>
         </div>
       </div>

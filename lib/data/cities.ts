@@ -19,6 +19,10 @@ export type City = {
   /** Unique copy for self-drive hire in this city. */
   carHireIntro: string;
   carHireBody: string[];
+  /** City-specific FAQs for chauffeur hire. */
+  chauffeurFaqs?: { question: string; answer: string }[];
+  /** City-specific FAQs for self-drive car hire. */
+  carHireFaqs?: { question: string; answer: string }[];
   /** Destination slugs whose tours are relevant from this city. */
   nearbyDestinationSlugs: string[];
   /** Transfer route slugs starting or ending here. */
@@ -70,6 +74,35 @@ export const cities: City[] = [
       "Melrose Arch",
       "Bryanston",
     ],
+    chauffeurFaqs: [
+      {
+        question: "How long does an airport transfer take from OR Tambo (JNB) to Sandton?",
+        answer:
+          "Outside peak traffic, the drive from OR Tambo International Airport to Sandton takes roughly 30 to 40 minutes via the R24 and N3/M1. During morning (06:30–08:30) and afternoon (16:00–18:30) peak hours, allow 55 to 70 minutes.",
+      },
+      {
+        question: "Can I book an executive chauffeur for a full business day across Johannesburg and Midrand?",
+        answer:
+          "Yes. Our corporate roadshow bookings provide a dedicated Mercedes-Benz E-Class, BMW 5 Series or V-Class with a PDP-certified chauffeur who waits on-site between meetings across Sandton, Rosebank, Midrand and Pretoria.",
+      },
+      {
+        question: "Do your Johannesburg drivers offer private guided tours of Soweto and the Apartheid Museum?",
+        answer:
+          "Yes. We assign registered local driver-guides for half-day and full-day cultural tours covering Soweto, Vilakazi Street, the Hector Pieterson Memorial, Constitution Hill and the Apartheid Museum.",
+      },
+    ],
+    carHireFaqs: [
+      {
+        question: "Can you deliver a self-drive 4x4 or SUV directly to OR Tambo Airport or my Sandton hotel?",
+        answer:
+          "Yes. We deliver self-drive vehicles directly to OR Tambo International Airport, Lanseria Airport, or any hotel in Sandton, Rosebank and Midrand with all rental paperwork prepared in advance.",
+      },
+      {
+        question: "Which vehicle is best for driving from Johannesburg to Kruger National Park?",
+        answer:
+          "We recommend the Toyota Fortuner 4x4 or a luxury SUV. The elevated seating position gives you much better wildlife viewing height inside Kruger National Park and handles gravel game-reserve roads comfortably.",
+      },
+    ],
   },
   {
     slug: "cape-town",
@@ -111,6 +144,35 @@ export const cities: City[] = [
       "Hout Bay",
       "Stellenbosch",
     ],
+    chauffeurFaqs: [
+      {
+        question: "How far is Cape Town International Airport (CPT) from the V&A Waterfront and Camps Bay?",
+        answer:
+          "Cape Town International Airport is roughly 22 km (25 minutes) from the V&A Waterfront and City Bowl, and 30 km (35 minutes) over Kloof Nek to Camps Bay and Clifton. All our CPT airport transfers are flight-tracked with fixed pricing.",
+      },
+      {
+        question: "Can we hire a private driver-guide in Cape Town for Table Mountain, Cape Point and Boulders Beach?",
+        answer:
+          "Yes. Our private Cape Town chauffeur-guides conduct full-day sightseeing tours covering Table Mountain, Chapman's Peak Drive, the Cape of Good Hope, Boulders Beach African Penguins, and the Stellenbosch & Franschhoek Winelands.",
+      },
+      {
+        question: "What happens if the Table Mountain cableway is closed due to wind on our booked tour day?",
+        answer:
+          "Because your tour and chauffeur are 100% private, we monitor the weather and can swap your Cape Peninsula, Winelands, or City itinerary days around so you ascend Table Mountain on the clearest, calmest morning.",
+      },
+    ],
+    carHireFaqs: [
+      {
+        question: "Can I pick up a rental car in Cape Town and drop it off at the end of the Garden Route?",
+        answer:
+          "Yes. We arrange one-way self-drive rentals where your vehicle is delivered to your Cape Town hotel or CPT Airport and collected in Gqeberha (Port Elizabeth) or George after you complete the Garden Route.",
+      },
+      {
+        question: "Is an International Driving Permit required for tourists renting a car in Cape Town?",
+        answer:
+          "If your home driving licence is printed in English and carries a photograph, it is valid in South Africa without an extra permit. If your licence is in another language, an International Driving Permit is required alongside it.",
+      },
+    ],
   },
   {
     slug: "durban",
@@ -144,6 +206,25 @@ export const cities: City[] = [
       "Morningside",
       "Westville",
     ],
+    chauffeurFaqs: [
+      {
+        question: "How long is the airport transfer from King Shaka International (DUR) to Umhlanga Rocks?",
+        answer:
+          "King Shaka International Airport is located just 18 km north of Umhlanga Rocks—a quick 20-minute transfer. Transfers to Durban CBD, the ICC and the Golden Mile take approximately 35 minutes.",
+      },
+      {
+        question: "Do you provide private chauffeur transfers from Durban to the Drakensberg or Safari lodges?",
+        answer:
+          "Yes. We provide private SUV and minibus transfers from King Shaka Airport or Umhlanga hotels directly to the Central and Northern Drakensberg, Midlands Meander, and Hluhluwe-iMfolozi game lodges.",
+      },
+    ],
+    carHireFaqs: [
+      {
+        question: "Do I need an SUV for driving from Durban to the Drakensberg?",
+        answer:
+          "The N3 highway from Durban is paved, but approach roads to several Drakensberg mountain resorts and trailheads include steep gradients and gravel sections where a Toyota Fortuner or luxury SUV provides superior comfort.",
+      },
+    ],
   },
   {
     slug: "pretoria",
@@ -176,6 +257,90 @@ export const cities: City[] = [
       "Pretoria CBD",
       "Lynnwood",
       "Silver Lakes",
+    ],
+    chauffeurFaqs: [
+      {
+        question: "How long does a private transfer take from OR Tambo International Airport to Pretoria?",
+        answer:
+          "Via the R21 highway, the transfer from OR Tambo Airport to Pretoria (Hatfield, Brooklyn, Waterkloof, Menlyn or Centurion) takes approximately 45 to 55 minutes and is the most reliable highway corridor in Gauteng.",
+      },
+      {
+        question: "Do you handle diplomatic and embassy chauffeur bookings in Pretoria?",
+        answer:
+          "Yes. We regularly serve embassies, diplomatic missions and corporate delegations in Waterkloof, Arcadia and Hatfield with vetted, discreet chauffeurs and executive Mercedes-Benz sedans and V-Class vans.",
+      },
+    ],
+    carHireFaqs: [
+      {
+        question: "Can you deliver a rental car directly to a hotel or residence in Pretoria or Centurion?",
+        answer:
+          "Yes. We deliver self-drive executive sedans and SUVs to any hotel, embassy or residence in Pretoria, Menlyn, Brooklyn and Centurion, or meet you on arrival at OR Tambo International Airport.",
+      },
+    ],
+  },
+  {
+    slug: "stellenbosch",
+    name: "Stellenbosch",
+    province: "Western Cape",
+    airportCode: "CPT",
+    airportName: "Cape Town International Airport",
+    chauffeurIntro:
+      "Forty minutes east of Cape Town, Stellenbosch, Franschhoek and Paarl form the culinary and wine capital of South Africa. A dedicated chauffeur lets your party enjoy every cellar tasting and mountain pass without watching the clock or the legal limit.",
+    chauffeurBody: [
+      "South Africa strictly enforces a 0.05% blood-alcohol limit, and the roads connecting Stellenbosch, the Helshoogte Pass, Franschhoek and Cape Town are winding and busy. Booking a private chauffeur for a full Winelands day means nobody in your group is stuck being the designated driver.",
+      "Our Winelands driver-guides know the estates intimately — from historic Cape Dutch cellars along the R44 and Jonkershoek Valley to boutique hillside vineyards in Franschhoek that large tour buses cannot access. We pace the day around your lunch reservation and tasting preferences.",
+      "We also run direct, fixed-rate airport transfers between Cape Town International Airport (CPT) and all Stellenbosch, Spier, Delaire Graff, Boschendal and Franschhoek hotels — only 35 minutes from the arrivals terminal along the N2 and R310.",
+    ],
+    carHireIntro:
+      "If you are staying several nights at a wine estate in Stellenbosch or Franschhoek, a self-drive luxury sedan or SUV gives you the freedom to explore farm markets, golf courses and coastal roads to Hermanus at your own rhythm.",
+    carHireBody: [
+      "The roads throughout the Cape Winelands are paved and scenic — the Helshoogte Pass between Stellenbosch and Boschendal and the Franschhoek Pass towards Elgin are two of the finest drives in the Western Cape.",
+      "Many guests combine the best of both worlds: renting a self-drive vehicle for morning sightseeing, golf or continuing onto the Garden Route, while booking one of our private chauffeurs specifically for their wine-tasting and fine-dining days.",
+      "We deliver self-drive vehicles directly to Cape Town International Airport or to your boutique hotel or wine estate in Stellenbosch, Franschhoek and Paarl.",
+    ],
+    nearbyDestinationSlugs: [
+      "cape-winelands",
+      "cape-town",
+      "garden-route",
+    ],
+    transferRouteSlugs: [
+      "cape-town-airport-to-stellenbosch",
+      "cape-town-airport-to-city-centre",
+      "cape-town-airport-to-camps-bay",
+    ],
+    areasCovered: [
+      "Stellenbosch Central",
+      "Franschhoek Valley",
+      "Paarl",
+      "Helshoogte Pass",
+      "Jonkershoek Valley",
+      "Devon Valley",
+      "Somerset West",
+      "Constantia",
+    ],
+    chauffeurFaqs: [
+      {
+        question: "How far is Stellenbosch from Cape Town International Airport (CPT)?",
+        answer:
+          "Stellenbosch is only 35 km (approx. 35 minutes) from Cape Town International Airport via the N2 and R310. Franschhoek is roughly 60 minutes from the airport. We offer direct meet-and-greet transfers to all Winelands estates.",
+      },
+      {
+        question: "Can we customize which wine estates we visit on a private Stellenbosch & Franschhoek chauffeur tour?",
+        answer:
+          "Absolutely. Whether you already hold reservations at estates like Delaire Graff, Tokara, Babylonstoren or Haute Cabrière, or want your driver-guide to recommend hidden family-owned cellars, the itinerary is 100% tailored to you.",
+      },
+      {
+        question: "Will the chauffeur wait for us during a late dinner in Stellenbosch or Franschhoek?",
+        answer:
+          "Yes. Evening dining transfers are one of our most requested services in the Winelands, ensuring a safe, comfortable return to your Stellenbosch estate or Cape Town hotel after a multi-course tasting menu.",
+      },
+    ],
+    carHireFaqs: [
+      {
+        question: "Can you deliver a rental car to our wine estate in Stellenbosch or Franschhoek?",
+        answer:
+          "Yes. We deliver and collect self-drive luxury sedans and SUVs directly at your hotel or wine estate in Stellenbosch, Franschhoek and Paarl, or at Cape Town International Airport.",
+      },
     ],
   },
 ];

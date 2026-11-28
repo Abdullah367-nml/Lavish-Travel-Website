@@ -12,11 +12,12 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-8J2PR7FXV6";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Lavish Travels & Tours | Luxury Travel, Tours & Chauffeur Transfers, South Africa",
-    template: "%s | Lavish Travels & Tours",
+    default:
+      "Private Tours, Safaris & Airport Transfers in South Africa | Lavish Travels & Tours",
+    template: "%s | Lavish Travels & Tours South Africa",
   },
   description:
-    "Luxury airport transfers, chauffeur hire, self-drive car rental, and bespoke tour packages across South Africa. Cape Town, Johannesburg, Durban and beyond.",
+    "South African luxury travel agency offering private sightseeing tours in Cape Town, Big Five safaris, flight-tracked airport transfers (CPT, JNB & DUR), executive chauffeur hire and luxury self-drive car rental.",
   applicationName: "Lavish Travels & Tours",
   alternates: {
     canonical: "/",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Clock } from "lucide-react";
+import { Clock, MessageCircle, ArrowRight } from "lucide-react";
 import {
   getBlogPostBySlug,
   getBlogPosts,
@@ -106,13 +106,74 @@ export default async function BlogPostPage({ params }: Props) {
           ))}
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row">
-          <Button asChild>
-            <Link href="/enquire">Plan a trip around this</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/blog">More guides</Link>
-          </Button>
+        {/* Conversion & Internal Linking Hub for International Tourists */}
+        <div className="mt-12 rounded-2xl border border-accent/30 bg-surface p-6 sm:p-8">
+          <p className="text-caption font-semibold uppercase tracking-[0.22em] text-accent">
+            PLAN WITH A SOUTH AFRICAN SPECIALIST
+          </p>
+          <h2 className="mt-2 font-display text-heading-lg uppercase text-foreground">
+            Ready to Plan Your South Africa Itinerary?
+          </h2>
+          <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground">
+            Whether you need a private Cape Town driver-guide, a flight-tracked airport transfer
+            at CPT, JNB or DUR, or a custom multi-day Big Five safari package, our local
+            team is available 24/7.
+          </p>
+
+          <div className="mt-5 flex flex-wrap gap-2.5 text-xs font-semibold uppercase tracking-wider">
+            <Link
+              href="/tours"
+              className="rounded-md border border-border bg-background px-3 py-2 text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Private Tours &amp; Safaris &rarr;
+            </Link>
+            <Link
+              href="/transfers"
+              className="rounded-md border border-border bg-background px-3 py-2 text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Airport Transfers (CPT / JNB / DUR) &rarr;
+            </Link>
+            <Link
+              href="/chauffeur"
+              className="rounded-md border border-border bg-background px-3 py-2 text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              Executive Chauffeur Hire &rarr;
+            </Link>
+            <Link
+              href="/destinations"
+              className="rounded-md border border-border bg-background px-3 py-2 text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              South Africa Destinations &rarr;
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:flex-wrap">
+            <Button asChild>
+              <Link href="/enquire">
+                Request a Custom Quote
+                <ArrowRight aria-hidden className="ml-1.5 size-4" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 hover:text-[#25D366]"
+            >
+              <a
+                href={`https://wa.me/27624015042?text=${encodeURIComponent(
+                  `Hi Lavish Travels & Tours, I just read "${post.title}" and would like help planning my trip to South Africa.`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden className="mr-1.5 size-4 text-[#25D366]" />
+                Chat on WhatsApp
+              </a>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/blog">All Travel Guides</Link>
+            </Button>
+          </div>
         </div>
 
         {related.length > 0 && (

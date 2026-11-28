@@ -27,43 +27,52 @@ const FOOTER_COLUMNS: { heading: string; links: { label: string; href: string }[
   {
     heading: "Services",
     links: [
-      { label: "Airport Transfers", href: "/transfers" },
-      { label: "Chauffeur Hire", href: "/chauffeur" },
+      { label: "Private Tours & Safaris", href: "/tours" },
+      { label: "Airport Transfers (CPT / JNB / DUR)", href: "/transfers" },
+      { label: "Executive Chauffeur Hire", href: "/chauffeur" },
       { label: "Self-Drive Car Hire", href: "/car-hire" },
-      { label: "Day Tours", href: "/tours" },
-      { label: "Multi-Day Packages", href: "/tours" },
-      { label: "Corporate & Events", href: "/contact" },
+      { label: "Luxury Vehicle Fleet", href: "/fleet" },
+      { label: "Cape Town Chauffeur", href: "/chauffeur/cape-town" },
+      { label: "Stellenbosch Chauffeur", href: "/chauffeur/stellenbosch" },
+      { label: "Johannesburg Chauffeur", href: "/chauffeur/johannesburg" },
     ],
   },
   {
     heading: "Destinations",
     links: [
-      { label: "Cape Town", href: "/destinations" },
-      { label: "Garden Route", href: "/destinations" },
-      { label: "Kruger & Panorama Route", href: "/destinations" },
-      { label: "Drakensberg", href: "/destinations" },
-      { label: "Victoria Falls & Cross-Border", href: "/destinations" },
+      { label: "Cape Town & Peninsula", href: "/destinations/cape-town" },
+      { label: "Stellenbosch & Winelands", href: "/destinations/cape-winelands" },
+      { label: "Garden Route", href: "/destinations/garden-route" },
+      { label: "Kruger National Park", href: "/destinations/kruger-national-park" },
+      { label: "Panorama Route", href: "/destinations/panorama-route" },
+      { label: "Drakensberg", href: "/destinations/drakensberg" },
+      { label: "Johannesburg & Soweto", href: "/destinations/johannesburg" },
+      { label: "Victoria Falls", href: "/destinations/victoria-falls" },
     ],
   },
   {
-    heading: "Company",
+    heading: "Travel Guides",
     links: [
+      { label: "How to Plan a SA Trip", href: "/blog/how-to-plan-a-trip-to-south-africa" },
+      { label: "Best Cape Town Sights", href: "/blog/best-tourist-destinations-in-cape-town" },
+      { label: "Airport Transfers Guide", href: "/blog/airport-transfers-south-africa-guide" },
+      { label: "Chauffeur vs Self-Drive", href: "/blog/best-ways-to-explore-south-africa" },
+      { label: "All South Africa Guides", href: "/blog" },
       { label: "About Us", href: "/about" },
-      { label: "Fleet", href: "/fleet" },
-      { label: "Blog", href: "/blog" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Contact", href: "/contact" },
-      { label: "Facebook Page", href: site.facebook },
-      { label: "Admin Portal", href: "/admin" },
+      { label: "FAQs", href: "/faq" },
+      { label: "Contact 24/7 Desk", href: "/contact" },
     ],
   },
   {
-    heading: "Legal",
+    heading: "Legal & Admin",
     links: [
+      { label: "Request a Custom Quote", href: "/enquire" },
       { label: "Terms & Conditions", href: "/terms" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "POPIA Notice", href: "/popia" },
       { label: "Cancellation Policy", href: "/cancellation-policy" },
+      { label: "Facebook Page", href: site.facebook },
+      { label: "Admin Portal", href: "/admin" },
     ],
   },
 ];
@@ -135,7 +144,12 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center">
-          <p>Lavish Travels &amp; Tours (Pvt) Ltd</p>
+          <p>
+            {site.legalName} &middot; Cape Town, Western Cape, South Africa &middot; 24/7 Concierge:{" "}
+            <a href={site.telephoneHref} className="hover:text-accent">
+              {site.telephone}
+            </a>
+          </p>
           <Link
             href="/admin"
             className="text-xs font-medium text-muted-foreground/80 transition-colors hover:text-accent"

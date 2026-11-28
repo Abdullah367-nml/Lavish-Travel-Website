@@ -41,9 +41,9 @@ export function ServiceCards({ services }: { services: ServiceSummary[] }) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       <SectionHeading
-        eyebrow="PREMIER SERVICES"
-        title="Six ways we get you there"
-        lead="Whether you need a chauffeur at the airport terminal or a tailored two-week safari across Southern Africa, travel in effortless style."
+        eyebrow="PREMIER TRAVEL SERVICES"
+        title="South Africa Private Tours, Safaris & Chauffeur Services"
+        lead="Whether you need a private chauffeur waiting at Cape Town International Airport or a tailored multi-day safari across Southern Africa, travel in effortless luxury with fixed transparent pricing."
       />
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
@@ -62,7 +62,7 @@ export function ServiceCards({ services }: { services: ServiceSummary[] }) {
                 {/* Real photographic background */}
                 <Image
                   src={bgImage}
-                  alt={service.name}
+                  alt={`${service.name} in South Africa — Lavish Travels & Tours`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"

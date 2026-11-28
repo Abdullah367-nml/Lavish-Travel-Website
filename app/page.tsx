@@ -7,7 +7,7 @@ import {
   getVehicles,
 } from "@/lib/data";
 import { JsonLd } from "@/components/shared/json-ld";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { Hero } from "@/components/home/hero";
 import { ServiceCards } from "@/components/home/service-cards";
 import { FeaturedTours } from "@/components/home/featured-tours";
@@ -16,6 +16,10 @@ import { FleetPreview } from "@/components/home/fleet-preview";
 import { FinalCta } from "@/components/home/final-cta";
 import { Testimonials } from "@/components/home/testimonials";
 import { FeaturedAfrica } from "@/components/home/featured-africa";
+import {
+  HOME_FAQS,
+  SouthAfricaPlanningGuide,
+} from "@/components/home/south-africa-planning-guide";
 
 /**
  * Content comes from Supabase and an admin can change it at any time, so this
@@ -27,19 +31,26 @@ import { FeaturedAfrica } from "@/components/home/featured-africa";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Lavish Travels & Tours | South African Luxury Private Tours & Chauffeur Services",
+  title:
+    "Private Tours, Safaris & Airport Transfers in South Africa | Lavish Travels & Tours",
   description:
-    "Official website for Lavish Travels & Tours (Pvt) Ltd. Private guided tours in Cape Town, Garden Route, safari transfers, and luxury chauffeur services across South Africa.",
+    "South African travel agency in Cape Town offering private sightseeing tours, Big Five safaris, flight-tracked airport transfers (CPT, JNB & DUR), executive chauffeur hire and luxury self-drive car rental.",
   alternates: { canonical: "/" },
   keywords: [
-    "Lavish Travels",
+    "Travel agency in South Africa",
+    "Best travel agency in Cape Town",
+    "South Africa tour packages",
+    "Cape Town sightseeing tours",
+    "Private tours in South Africa",
+    "Airport transfers in Cape Town",
+    "OR Tambo airport transfers",
+    "South Africa holiday packages",
+    "Luxury travel services in South Africa",
+    "Private chauffeur Cape Town",
+    "Stellenbosch wine tours",
+    "Garden Route tour packages",
+    "Kruger National Park safari packages",
     "Lavish Travels & Tours",
-    "Lavish Travels SA",
-    "Cape Town Private Tours",
-    "South Africa Luxury Tours",
-    "Cape Town Airport Transfers",
-    "Garden Route Tours",
-    "Private Chauffeur Cape Town",
   ],
 };
 
@@ -55,8 +66,9 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={organizationJsonLd()} />
+      <JsonLd data={organizationJsonLd(aggregate)} />
       <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={faqJsonLd(HOME_FAQS)} />
 
       <Hero />
       <ServiceCards services={services} />
@@ -65,6 +77,7 @@ export default async function HomePage() {
       <FleetPreview vehicles={fleet.slice(0, 3)} />
       {/* Iconic African destinations — curated highlights for international visitors */}
       <FeaturedAfrica />
+      <SouthAfricaPlanningGuide />
       <Testimonials reviews={reviews} aggregate={aggregate} />
       <FinalCta />
     </>

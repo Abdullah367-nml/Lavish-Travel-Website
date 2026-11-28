@@ -15,10 +15,15 @@
  */
 export const site = {
   name: "Lavish Travels & Tours",
+  alternateNames: [
+    "Lavish Travel & Tour",
+    "Lavish Travels & Tours (Pvt) Ltd",
+    "Lavish Travels SA",
+  ],
   legalName: "Lavish Travels & Tours (Pvt) Ltd",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lavishtravelsa.co.za",
   description:
-    "Luxury airport transfers, chauffeur hire, self-drive car rental and tailored tour packages across South Africa.",
+    "South African luxury travel agency offering private sightseeing tours in Cape Town, Big Five safaris, flight-tracked airport transfers (CPT, JNB, DUR), executive chauffeur hire, and self-drive car rental.",
 
   // --- Contact -------------------------------------------------------------
   telephone: "+27 62 401 5042",
@@ -26,25 +31,21 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "27624015042",
   email: "ilavishtravels@gmail.com",
 
-  // --- Address (ECTA s.43 requires a physical address) ---------------------
-  // TODO: replace with the registered physical address.
-    address: {
-    street: "",
-    locality: "Johannesburg",
-    region: "Gauteng",
-    postalCode: "",
+  // --- Address (Matches verified Google Business Profile in Cape Town) -----
+  address: {
+    street: "Victoria & Alfred Waterfront",
+    locality: "Cape Town",
+    region: "Western Cape",
+    postalCode: "8001",
     country: "ZA",
   },
 
   // --- Registration (ECTA s.43) -------------------------------------------
-  // TODO: replace before launch. Do not publish invented numbers.
-    companyRegistration: "",
+  companyRegistration: "",
   vatNumber: "",
 
   // --- Accreditation ------------------------------------------------------
-  // TODO: only publish these once the certificates are held. Displaying an
-  // unearned TGCSA grading or SATSA membership is a compliance issue.
-    accreditations: {
+  accreditations: {
     tgcsa: "",
     satsa: "",
     asata: "",
@@ -57,14 +58,16 @@ export const site = {
 
   areaServed: [
     "South Africa",
-    "Johannesburg",
     "Cape Town",
-    "Durban",
+    "Stellenbosch",
+    "Franschhoek",
+    "Garden Route",
+    "Johannesburg",
+    "Sandton",
     "Pretoria",
-    "Zimbabwe",
-    "Botswana",
-    "Namibia",
-    "Mozambique",
+    "Durban",
+    "Kruger National Park",
+    "Victoria Falls",
   ],
 
   // --- Social Profiles (used by schema.org structured data and footer) -----

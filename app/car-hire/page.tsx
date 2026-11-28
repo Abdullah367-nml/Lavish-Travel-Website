@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { getCities, getSelfDriveVehicles, getReviews } from "@/lib/data";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { VehicleCard } from "@/components/shared/vehicle-card";
 import { Card, CardBody } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/shared/json-ld";
-import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/structured-data";
 import { FaqList } from "@/components/shared/faq-list";
 import { InteractiveReviewSection } from "@/components/shared/review-form";
 
 export const metadata: Metadata = {
-  title: "Self-Drive Luxury Car Hire",
+  title:
+    "Luxury Self-Drive Car & 4x4 Hire South Africa — Cape Town, Johannesburg & Durban",
   description:
-    "Self-drive luxury car and 4x4 rental across South Africa. Premium sedans, SUVs and safari-ready 4x4s with comprehensive insurance and unlimited-kilometre options.",
+    "Rent a self-drive luxury sedan, SUV or safari-ready 4x4 across South Africa. Delivered to your hotel or Cape Town (CPT), OR Tambo (JNB) and King Shaka (DUR) airports with comprehensive insurance.",
   alternates: { canonical: "/car-hire" },
+  keywords: [
+    "Luxury car hire South Africa",
+    "Self-drive car rental Cape Town",
+    "4x4 rental Johannesburg Kruger",
+    "SUV hire Garden Route",
+    "Airport car delivery Cape Town",
+  ],
 };
 
 const FAQS = [
@@ -61,6 +69,23 @@ export default async function CarHirePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Luxury Self-Drive Car & 4x4 Hire in South Africa",
+          serviceType: "Luxury Car & 4x4 Rental",
+          description:
+            "Self-drive executive sedans, luxury SUVs and safari-ready 4x4s delivered to hotels and airports across Cape Town, Stellenbosch, Johannesburg, Pretoria and Durban.",
+          url: "/car-hire",
+          areaServed: [
+            "Cape Town",
+            "Stellenbosch",
+            "Garden Route",
+            "Johannesburg",
+            "Pretoria",
+            "Durban",
+          ],
+        })}
+      />
       <JsonLd data={faqJsonLd(FAQS)} />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -68,15 +93,17 @@ export default async function CarHirePage() {
 
         <div className="mt-8 max-w-3xl">
           <p className="text-caption font-medium tracking-[0.3em] text-accent">
-            SELF-DRIVE HIRE
+            SELF-DRIVE LUXURY CAR HIRE
           </p>
           <h1 className="text-lit mt-4 font-display text-display-sm uppercase text-foreground sm:text-display-md">
-            Self-drive car hire
+            Luxury Self-Drive Car &amp; 4x4 Hire in South Africa
           </h1>
           <p className="mt-5 text-body-md leading-relaxed text-muted-foreground">
-            Premium sedans, luxury SUVs and safari-ready 4x4s for travellers
-            who would rather drive themselves. Delivered to the airport or your
-            hotel, with the paperwork done before you arrive.
+            Premium Mercedes-Benz and BMW sedans, luxury family SUVs and
+            safari-ready Toyota Fortuner 4x4s for international visitors and
+            South African road-trippers. Delivered directly to Cape Town (CPT),
+            OR Tambo (JNB) or King Shaka (DUR) airports or your hotel, with
+            comprehensive insurance and one-way Garden Route collection available.
           </p>
         </div>
 
@@ -122,9 +149,9 @@ export default async function CarHirePage() {
             id="car-hire-cities"
             className="font-display text-display-sm uppercase text-foreground"
           >
-            Collection points
+            Airport &amp; Hotel Collection Points
           </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cities.map((city) => (
               <li key={city.slug}>
                 <Card interactive className="h-full">
@@ -178,12 +205,27 @@ export default async function CarHirePage() {
           />
         </section>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row sm:flex-wrap">
           <Button asChild size="lg">
-            <Link href="/enquire?service=car-hire">Get a quote</Link>
+            <Link href="/enquire?service=car-hire">Get a Self-Drive Quote</Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366]/10 hover:text-[#25D366]"
+          >
+            <a
+              href="https://wa.me/27624015042?text=Hi%20Lavish%20Travels%20%26%20Tours%2C%20I%20would%20like%20to%20enquire%20about%20self-drive%20car%20hire."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle aria-hidden className="mr-1.5 size-4 text-[#25D366]" />
+              WhatsApp Car Hire Desk
+            </a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="tel:+27624015042">Call us</a>
+            <a href="tel:+27624015042">Call +27 62 401 5042</a>
           </Button>
         </div>
       </div>
